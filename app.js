@@ -10,6 +10,7 @@ const ACCOUNT_EMAILS = {
 const DAYS = Array.from({ length: 7 }, (_, index) => `2026-12-${String(25 + index).padStart(2, "0")}`);
 const STORAGE_KEY = "reading-challenge-2026-state";
 const SESSION_KEY = "reading-challenge-2026-session";
+const SELECTED_PERSON_KEY = "reading-challenge-2026-selected-person";
 const config = window.CHALLENGE_CONFIG || {};
 const configured = Boolean(config.supabaseUrl && config.supabasePublishableKey);
 const baseUrl = configured ? config.supabaseUrl.replace(/\/+$/, "") : "";
@@ -316,6 +317,14 @@ async function signOut() {
 
 async function init() {
   buildTable();
+  const personSelect = authForm.elements.namedItem("person");
+  const selectedPerson = readJson(SELECTED_PERSON_KEY, null);
+  if (PEOPLE.includes(selectedPerson)) personSelect.value = selectedPerson;
+  personSelect.addEventListener("change", () => {
+    if (PEOPLE.includes(personSelect.value)) {
+      localStorage.setItem(SELECTED_PERSON_KEY, JSON.stringify(personSelect.value));
+    }
+  });
   if (configured && !session) {
     values = {};
     saveValues();
