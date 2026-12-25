@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="Rodinná čtenářská výzva do konce roku 2026." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Čtenářská výzva</title>
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Rodinná výzva · prosinec 2026</div>
+        <h1>Čtenářská <em>výzva</em></h1>
+        <p class="intro">15 minut denně, pojďme číst. Zvládnu i 30 minut? Kdo z nás to zvládne?</p>
+        <div class="hero-footer">
+          <div class="date-range"><span aria-hidden="true">✦</span> 25.–31. prosince 2026</div>
+          <div id="mode-badge" class="mode-badge" role="status"></div>
+        </div>
+      </header>
+
+      <section id="auth-panel" class="auth-panel" hidden aria-labelledby="auth-heading">
+        <div>
+          <h2 id="auth-heading">Přihlášení k rodinné výzvě</h2>
+          <p id="auth-description">Vyberte své jméno a zadejte heslo.</p>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label for="person">Jméno</label>
+          <div class="auth-controls">
+            <select id="person" name="person" required>
+              <option value="">Vyberte</option>
+              <option value="Táta">Táta</option>
+              <option value="Máma">Máma</option>
+              <option value="Evča">Evča</option>
+              <option value="Jitka">Jitka</option>
+            </select>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Heslo" required />
+            <button type="submit">Přihlásit se</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="rules" aria-labelledby="rules-heading">
+        <div class="rules-heading">
+          <p class="section-kicker">Než začneme</p>
+          <h2 id="rules-heading">Pravidla čtení</h2>
+        </div>
+        <ol class="rules-list">
+          <li><span class="rule-number" aria-hidden="true">01</span><span>Čtení znamená dát telefon bokem tak, aby mě nerušil a já mohl v klidu číst.</span></li>
+          <li><span class="rule-number" aria-hidden="true">02</span><span>Každý den čteme alespoň 15 minut. Kdo zvládne 30 minut, označí vyšší výzvu.</span></li>
+          <li><span class="rule-number" aria-hidden="true">03</span><span>Po čtení si každý označí svůj čas ve svém sloupci.</span></li>
+        </ol>
+      </section>
+
+      <section class="challenge" aria-labelledby="challenge-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Každý den se počítá</p>
+            <h2 id="challenge-heading">Poslední týden v roce</h2>
+          </div>
+          <div class="overall-progress" aria-live="polite"><strong id="total-completed">0</strong><span>z 28 dnů splněno</span></div>
+        </div>
+        <div class="legend"><span><i class="legend-mark fifteen"></i> 15 minut</span><span><i class="legend-mark thirty"></i> 30 minut · výzva navíc</span></div>
+        <div class="table-wrap">
+          <table class="reading-table">
+            <thead>
+              <tr><th scope="col">Den</th><th scope="col">Táta</th><th scope="col">Máma</th><th scope="col">Evča</th><th scope="col">Jitka</th></tr>
+            </thead>
+            <tbody id="days-body"></tbody>
+            <tfoot>
+              <tr><th scope="row">Celkem</th><td id="total-0">0 / 7</td><td id="total-1">0 / 7</td><td id="total-2">0 / 7</td><td id="total-3">0 / 7</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="table-note">Po přihlášení můžete měnit svůj sloupec. Vyberte 15 nebo 30 minut; klepnutím na zvolenou možnost ji zrušíte.</p>
+      </section>
+
+      <footer class="footer"><span>Malé čtení, velká radost.</span><button id="sign-out" class="text-button" type="button" hidden>Odhlásit se</button></footer>
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    </main>
+  </body>
+</html>
