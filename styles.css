@@ -65,6 +65,7 @@ h1 em { color: #e8cba5; font-style: normal; }
 .reading-table thead { color: #586f62; background: #f1f3ec; }
 .reading-table thead th { padding: 18px 12px; font-size: 14px; font-weight: 800; }
 .reading-table thead th:first-child { padding-left: 26px; }
+.header-count { display: block; margin-top: 4px; color: #718779; font-size: 11px; font-weight: 600; }
 .reading-table tbody tr { border-top: 1px solid #edf0e9; }
 .reading-table tbody tr.today { background: #f7faf3; }
 .reading-table tbody th { padding: 16px 12px 16px 26px; }
@@ -106,6 +107,7 @@ h1 em { color: #e8cba5; font-style: normal; }
   .reading-table th:first-child { width: 21%; }
   .reading-table thead th { padding: 14px 2px; font-size: 12px; }
   .reading-table thead th:first-child { padding-left: 10px; }
+  .header-count { font-size: 10px; }
   .reading-table tbody th { padding: 12px 4px 12px 10px; }
   .day-name { font-size: 13px; }
   .day-date { font-size: 10px; }

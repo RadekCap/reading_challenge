@@ -122,6 +122,7 @@ function render() {
     const daysRead = readings.filter(minutes => minutes >= 15).length;
     const bonus = readings.filter(minutes => minutes === 30).length;
     completed += daysRead;
+    document.querySelector(`#header-count-${index}`).textContent = `${daysRead} ze ${DAYS.length} dnů`;
     document.querySelector(`#total-${index}`).innerHTML = `${daysRead} / 7 <span class="bonus-count">${bonus} × 30 min</span>`;
   });
   document.querySelector("#total-completed").textContent = String(completed);
