@@ -53,6 +53,7 @@ h1 em { color: #e8cba5; font-style: normal; }
 .overall-progress { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
 .overall-progress strong { font-size: 34px; line-height: 1; letter-spacing: -.06em; }
 .overall-progress span { color: #68766c; font-size: 13px; font-weight: 600; }
+.overall-progress small { display: block; margin-top: 3px; font-size: 11px; font-weight: 500; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 2px 12px; color: #596e61; font-size: 12px; font-weight: 700; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend-mark { display: inline-block; width: 12px; height: 12px; border-radius: 4px; }
@@ -104,6 +105,7 @@ h1 em { color: #e8cba5; font-style: normal; }
   .overall-progress { flex-direction: column; align-items: end; gap: 0; }
   .overall-progress strong { font-size: 29px; }
   .overall-progress span { font-size: 10px; }
+  .overall-progress small { font-size: 9px; }
   .reading-table th:first-child { width: 21%; }
   .reading-table thead th { padding: 14px 2px; font-size: 12px; }
   .reading-table thead th:first-child { padding-left: 10px; }
