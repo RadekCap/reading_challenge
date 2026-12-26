@@ -1,4 +1,4 @@
-const CACHE = "reading-challenge-2026-v2";
+const CACHE = "reading-challenge-2026-v3";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./config.js", "./icon.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
