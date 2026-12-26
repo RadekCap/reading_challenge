@@ -17,6 +17,7 @@ Zkušební místní záznamy se po připojení Supabase nepřenášejí do sdíl
 
 1. Vytvořte projekt v [Supabase](https://supabase.com/).
 2. V SQL Editoru spusťte [supabase.sql](supabase.sql).
+   Po nasazení změn pravidel spusťte tento soubor znovu, aby nová omezení platila i v databázi.
 3. Project URL a **Publishable key** jsou v `config.js` nastavené. Publishable key patří do klientské aplikace; secret key tam nikdy nevkládejte.
 4. V **Authentication → Providers → Email** zapněte přihlášení heslem a v nastavení autentizace vypněte veřejnou registraci. V **Authentication → Users → Add user → Create new user** vytvořte čtyři účty, každému nastavte vlastní heslo a zapněte **Auto Confirm User**:
 
@@ -31,4 +32,4 @@ Zkušební místní záznamy se po připojení Supabase nepřenášejí do sdíl
    Zapomenuté heslo musí správce změnit v Supabase, protože k interním adresám neexistují schránky.
 5. Nahrajte statické soubory na HTTPS hosting. Připravený GitHub Pages workflow je v `.github/workflows/pages.yml`; v nastavení repozitáře zvolte **Pages → Build and deployment → GitHub Actions**.
 
-Každý přihlášený člen vidí celou tabulku, ale může měnit pouze svůj sloupec. Omezení vynucuje také databáze. Stránka načítá změny při návratu do okna a každých 15 sekund. Prohlížeč potřebuje připojení k zápisu; při výpadku zůstane vidět poslední načtený stav.
+Každý přihlášený člen vidí celou tabulku, ale může měnit pouze svůj sloupec a jen dnešní nebo včerejší den podle pražského času. Omezení vynucuje také databáze po spuštění aktuálního `supabase.sql`. Stránka načítá změny při návratu do okna a každých 15 sekund. Prohlížeč potřebuje připojení k zápisu; při výpadku zůstane vidět poslední načtený stav.

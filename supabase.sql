@@ -36,11 +36,24 @@ create policy "Family can read reading days"
 
 drop policy if exists "Family can add reading days" on public.reading_days;
 create policy "Family can add reading days"
-  on public.reading_days for insert to authenticated with check (person = public.my_person());
+  on public.reading_days for insert to authenticated with check (
+    person = public.my_person()
+    and day between (now() at time zone 'Europe/Prague')::date - 1
+                and (now() at time zone 'Europe/Prague')::date
+  );
 
 drop policy if exists "Family can update reading days" on public.reading_days;
 create policy "Family can update reading days"
   on public.reading_days for update to authenticated
-  using (person = public.my_person()) with check (person = public.my_person());
+  using (
+    person = public.my_person()
+    and day between (now() at time zone 'Europe/Prague')::date - 1
+                and (now() at time zone 'Europe/Prague')::date
+  )
+  with check (
+    person = public.my_person()
+    and day between (now() at time zone 'Europe/Prague')::date - 1
+                and (now() at time zone 'Europe/Prague')::date
+  );
 
 grant select, insert, update on public.reading_days to authenticated;
