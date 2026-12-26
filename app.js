@@ -8,6 +8,7 @@ const ACCOUNT_EMAILS = {
   "Jitka": "jitka@reading-challenge.example",
 };
 const DAYS = Array.from({ length: 7 }, (_, index) => `2026-12-${String(25 + index).padStart(2, "0")}`);
+const dayFormatter = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" });
 const STORAGE_KEY = "reading-challenge-2026-state";
 const SESSION_KEY = "reading-challenge-2026-session";
 const SELECTED_PERSON_KEY = "reading-challenge-2026-selected-person";
@@ -54,8 +55,18 @@ function dateFor(day) {
 }
 
 function todayKey() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const parts = Object.fromEntries(dayFormatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+function previousDayKey(day) {
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
+function editableDay(day, today = todayKey()) {
+  return day === today || day === previousDayKey(today);
 }
 
 function editable(person) {
@@ -64,11 +75,10 @@ function editable(person) {
 
 function buildTable() {
   const fragment = document.createDocumentFragment();
-  const today = todayKey();
   for (const day of DAYS) {
     const date = dateFor(day);
     const row = document.createElement("tr");
-    if (day === today) row.classList.add("today");
+    row.dataset.day = day;
 
     const heading = document.createElement("th");
     heading.scope = "row";
@@ -108,12 +118,14 @@ function buildTable() {
 }
 
 function render() {
+  const today = todayKey();
+  for (const row of body.querySelectorAll("tr")) row.classList.toggle("today", row.dataset.day === today);
   for (const button of body.querySelectorAll(".choice")) {
     const current = Number(values[keyFor(button.dataset.day, button.dataset.person)] || 0);
     const selected = current === Number(button.dataset.minutes);
     button.classList.toggle("selected", selected);
     button.setAttribute("aria-pressed", String(selected));
-    button.disabled = !editable(button.dataset.person) || pending.has(keyFor(button.dataset.day, button.dataset.person));
+    button.disabled = !editableDay(button.dataset.day, today) || !editable(button.dataset.person) || pending.has(keyFor(button.dataset.day, button.dataset.person));
   }
 
   let completed = 0;
@@ -143,7 +155,7 @@ function showMessage(text, error = false) {
 
 async function handleChoice(event) {
   const { day, person } = event.currentTarget.dataset;
-  if (!editable(person)) return;
+  if (!editableDay(day) || !editable(person)) return;
   const selectedMinutes = Number(event.currentTarget.dataset.minutes);
   const key = keyFor(day, person);
   const previous = Number(values[key] || 0);
@@ -338,8 +350,8 @@ async function init() {
   signOutButton.addEventListener("click", signOut);
   window.addEventListener("online", () => { render(); syncRemote(); });
   window.addEventListener("offline", render);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncRemote(); });
-  setInterval(() => { if (!document.hidden) syncRemote(); }, 15_000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { render(); syncRemote(); } });
+  setInterval(() => { if (!document.hidden) { render(); syncRemote(); } }, 15_000);
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     navigator.serviceWorker.register("./service-worker.js").catch(() => {});
   }
